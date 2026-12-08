@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b18">
+  <title>OrbitX | Space Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="#home"><span class="brand-icon">✦</span> ORBITX</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#gallery">Earth Gallery</a>
+      <a href="#weather">Space Weather</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <a class="nav-button" href="#dashboard">Explore Mission</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> SPACE INTELLIGENCE PLATFORM</p>
+        <h1>Explore Beyond<br><span>Our Atmosphere.</span></h1>
+        <p class="hero-description">
+          Discover Earth from space, track satellites, monitor solar activity
+          and explore real-time space information with OrbitX.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#tracking">Explore Satellites ↗</a>
+          <a class="secondary-button" href="#gallery">View Earth Gallery</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="hero-satellite-count">--</strong><span>Satellite records</span></div>
+          <div><strong id="hero-weather-status">--</strong><span>Space weather</span></div>
+          <div><strong id="hero-feed-status">--</strong><span>Data feeds</span></div>
+        </div>
+      </div>
+      <div class="earth-stage">
+        <div id="earth-container" aria-label="Interactive 3D Earth"></div>
+        <div class="earth-caption"><span class="live-dot"></span> EARTH OBSERVATION</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT ORBITX OFFERS</p>
+        <h2>Explore the Space Ecosystem</h2>
+        <p>One platform to explore satellites, Earth imagery and space weather.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🛰️</div>
+          <h3>Satellite Tracking</h3>
+          <p>Explore satellite records and view selected satellite positions.</p>
+          <a href="#tracking">Explore tracking ↗</a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Earth Observation</h3>
+          <p>Discover Earth imagery provided by NASA's observation missions.</p>
+          <a href="#gallery">Explore gallery ↗</a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">☀️</div>
+          <h3>Space Weather</h3>
+          <p>Monitor solar wind, geomagnetic activity and X-ray readings.</p>
+          <a href="#weather">View space weather ↗</a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Space Assistant</h3>
+          <p>Ask educational questions about satellites, Earth and space.</p>
+          <a href="#assistant">Ask OrbitX ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tracking">
+      <div class="section-heading">
+        <p class="eyebrow">ORBITAL INTELLIGENCE</p>
+        <h2>Satellite Tracking Center</h2>
+        <p>Browse available satellite records and select one to inspect its estimated position.</p>
+      </div>
+      <div class="tracking-layout">
+        <div class="panel satellite-panel">
+          <div class="panel-title">
+            <div><span class="status-dot"></span> Satellite Catalogue</div>
+            <button class="small-button" id="refresh-satellites">↻ Refresh</button>
+          </div>
+          <input type="search" id="satellite-search" placeholder="Search satellite name...">
+          <div id="satellite-list" class="satellite-list">
+            <p class="muted">Loading satellite records...</p>
+          </div>
+          <p class="small-note" id="satellite-feed-note">Connecting to CelesTrak...</p>
+        </div>
+
+        <div class="panel satellite-details">
+          <div class="panel-title">Selected Satellite <span class="live-label">TRACKING</span></div>
+          <h3 id="selected-name">Select a satellite</h3>
+          <p id="selected-description" class="muted">Choose a satellite from the catalogue.</p>
+          <div class="data-grid">
+            <div class="data-card"><span>NORAD ID</span><strong id="sat-id">--</strong></div>
+            <div class="data-card"><span>Altitude</span><strong id="sat-altitude">--</strong></div>
+            <div class="data-card"><span>Latitude</span><strong id="sat-latitude">--</strong></div>
+            <div class="data-card"><span>Longitude</span><strong id="sat-longitude">--</strong></div>
+            <div class="data-card"><span>Inclination</span><strong id="sat-inclination">--</strong></div>
+            <div class="data-card"><span>Position updated</span><strong id="sat-position-time">--</strong></div>
+          </div>
+          <p class="small-note" id="sat-source">Position information will appear here.</p>
+          <div id="orbit-visual" class="orbit-visual">
+            <div class="orbit-ring"></div>
+            <div class="orbit-earth">🌍</div>
+            <div class="orbit-satellite">🛰️</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <p class="eyebrow">OUR PLANET FROM SPACE</p>
+        <h2>Earth Observation Gallery</h2>
+        <p>Explore Earth imagery from NASA's EPIC observation service.</p>
+      </div>
+      <div class="gallery-layout panel">
+        <div class="gallery-image-wrap">
+          <img id="earth-image" src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1200&q=85" alt="Earth from space">
+          <span class="image-tag">NASA EPIC</span>
+        </div>
+        <div class="gallery-info">
+          <p class="eyebrow">DAILY EARTH VIEW</p>
+          <h3 id="image-caption">Earth from space</h3>
+          <p id="image-description" class="muted">An observation of our planet from space.</p>
+          <p class="small-note" id="image-date">Image date: waiting for NASA data</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="refresh-image">Load Latest Image ↻</button>
+            <a class="secondary-button" id="image-link" href="https://epic.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EPIC ↗</a>
+          </div>
+          <p class="small-note" id="image-status">Connecting to NASA EPIC...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="weather">
+      <div class="section-heading">
+        <p class="eyebrow">SOLAR ACTIVITY MONITOR</p>
+        <h2>Space Weather Center</h2>
+        <p>Read space weather measurements from NOAA's public data feeds.</p>
+      </div>
+      <div class="weather-grid">
+        <article class="weather-card">
+          <span class="weather-icon">🌬️</span>
+          <p>Solar Wind Speed</p>
+          <h3 id="solar-speed">--</h3>
+          <span class="unit">km/s</span>
+          <small id="solar-updated">Waiting for data</small>
+        </article>
+        <article class="weather-card">
+          <span class="weather-icon">🌐</span>
+          <p>Planetary Kp Index</p>
+          <h3 id="kp-index">--</h3>
+          <span class="unit">0–9 scale</span>
+          <small id="kp-updated">Waiting for data</small>
+        </article>
+        <article class="weather-card">
+          <span class="weather-icon">☀️</span>
+          <p>GOES X-ray Flux</p>
+          <h3 id="xray-value">--</h3>
+          <span class="unit">W/m²</span>
+          <small id="xray-updated">Waiting for data</small>
+        </article>
+      </div>
+      <div class="panel weather-summary">
+        <div>
+          <span class="status-dot"></span>
+          <strong>Current Space Weather Assessment</strong>
+          <p id="weather-message">Waiting for NOAA measurements...</p>
+          <p class="small-note" id="weather-updated">Last checked: --</p>
+        </div>
+        <button class="primary-button" id="refresh-weather">Refresh Readings ↻</button>
+      </div>
+      <p class="small-note source-note">
+        Readings are supplied by NOAA. The Kp index is a 3-hour geomagnetic index,
+        so it may remain unchanged between updates. A refresh does not guarantee a new measurement.
+      </p>
+    </section>
+
+    <section class="section" id="assistant">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR SPACE COMPANION</p>
+        <h2>OrbitX Space Assistant</h2>
+        <p>Ask questions and explore basic space science topics.</p>
+      </div>
+      <div class="assistant-box panel">
+        <div class="chat-header"><span class="status-dot"></span> OrbitX Assistant <span class="live-label">ONLINE</span></div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="message bot-message">Hello! Welcome to OrbitX. Ask me about satellites, Earth observation, solar wind, the Kp index or space exploration.</div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask something about space..." autocomplete="off" required>
+          <button class="primary-button" type="submit">Send ↗</button>
+        </form>
+        <p class="small-note">This is an educational keyword-based assistant, not a live generative AI service.</p>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="section-heading">
+        <p class="eyebrow">MISSION CONTROL</p>
+        <h2>Mission Dashboard</h2>
+        <p>A live overview of OrbitX services and the latest successful data checks.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel dashboard-card"><span>🛰️ Satellite System</span><strong id="mission-satellites">Loading...</strong><small id="mission-satellite-time">Waiting for data</small></div>
+        <div class="panel dashboard-card"><span>☀️ Space Weather</span><strong id="mission-weather">Connecting...</strong><small id="mission-weather-time">Waiting for data</small></div>
+        <div class="panel dashboard-card"><span>🌍 Earth Imagery</span><strong id="mission-imagery">Connecting...</strong><small id="mission-imagery-time">Waiting for data</small></div>
+        <div class="panel dashboard-card"><span>🌐 3D Earth</span><strong id="mission-globe">Initializing...</strong><small>Three.js visualization</small></div>
+        <div class="panel dashboard-card"><span>🕒 Last Update</span><strong id="mission-updated">--</strong><small>Local browser time</small></div>
+        <div class="panel dashboard-card"><span>📡 Data Feed Status</span><strong id="mission-feed-status">Checking...</strong><small id="mission-feed-detail">Checking external sources</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-icon">✦</span> ORBITX</a>
+    <p>Exploring space. Understanding Earth. Connecting information.</p>
+    <p class="small-note">Educational project. Data sources: NASA, NOAA and CelesTrak.</p>
+    <p class="small-note">© 2026 OrbitX Space Intelligence</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
